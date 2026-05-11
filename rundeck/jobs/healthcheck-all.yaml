@@ -1,0 +1,14 @@
+- defaultTab: output
+  description: Run Phase 1 health checks for PostgreSQL, MySQL, and InfluxDB.
+  executionEnabled: true
+  group: Database Operations
+  loglevel: INFO
+  name: healthcheck-all
+  nodeFilterEditable: false
+  scheduleEnabled: true
+  sequence:
+    commands:
+      - exec: cd /workspace && bash scripts/healthcheck.sh
+    keepgoing: false
+    strategy: node-first
+  uuid: 4e30c672-bd8c-4a6a-8d0c-bc2f0f1a0001

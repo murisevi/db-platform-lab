@@ -1,0 +1,14 @@
+- defaultTab: output
+  description: Restore and validate the latest PostgreSQL backup.
+  executionEnabled: true
+  group: Restore Validation
+  loglevel: INFO
+  name: restore-check-postgres
+  nodeFilterEditable: false
+  scheduleEnabled: true
+  sequence:
+    commands:
+      - exec: cd /workspace && bash scripts/validate_postgres_restore.sh
+    keepgoing: false
+    strategy: node-first
+  uuid: 4e30c672-bd8c-4a6a-8d0c-bc2f0f1a0005

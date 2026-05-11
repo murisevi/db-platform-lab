@@ -1,0 +1,14 @@
+- defaultTab: output
+  description: Create an InfluxDB 1.8 portable backup using the existing Bash script.
+  executionEnabled: true
+  group: Database Backups
+  loglevel: INFO
+  name: backup-influxdb
+  nodeFilterEditable: false
+  scheduleEnabled: true
+  sequence:
+    commands:
+      - exec: cd /workspace && bash scripts/backup_influxdb.sh
+    keepgoing: false
+    strategy: node-first
+  uuid: 4e30c672-bd8c-4a6a-8d0c-bc2f0f1a0004

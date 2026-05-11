@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dbctl"
+version = "0.1.0"
+description = "Minimal CLI for the db-platform-lab local database operations lab"
+requires-python = ">=3.10"
+dependencies = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+dbctl = "dbctl.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

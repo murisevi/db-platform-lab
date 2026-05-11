@@ -1,0 +1,8 @@
+local-rundeck:
+  nodename: local-rundeck
+  hostname: localhost
+  description: Rundeck container local executor
+  osFamily: unix
+  osName: Linux
+  username: rundeck
+  tags: "local,db-platform-lab"

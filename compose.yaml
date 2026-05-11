@@ -1,0 +1,8 @@
+name: db-platform-lab
+
+include:
+  - docker-compose.yml
+  - docker-compose.app.yml
+  - docker-compose.monitoring.yml
+  - docker-compose.rundeck.yml
+  - docker-compose.elk.yml

@@ -1,0 +1,42 @@
+services:
+  rundeck:
+    build:
+      context: ./rundeck
+    container_name: dblab-rundeck
+    group_add:
+      - "${DOCKER_GID:-0}"
+    environment:
+      RUNDECK_GRAILS_URL: http://localhost:${RUNDECK_PORT:-4440}
+      RUNDECK_SERVER_FORWARDED: "true"
+      DBLAB_BASH: /bin/bash
+      DBLAB_DOCKER_SOCKET: /var/run/docker.sock
+      DBLAB_REPO_ROOT: /workspace
+    ports:
+      - "127.0.0.1:${RUNDECK_PORT:-4440}:4440"
+    volumes:
+      - rundeck_data:/home/rundeck/server/data
+      - ./rundeck/realm.properties:/home/rundeck/server/config/realm.properties:ro
+      - ./rundeck:/home/rundeck/lab-rundeck:ro
+      - ./:/workspace
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - dblab_net
+
+  rundeck-job-importer:
+    image: curlimages/curl:8.10.1
+    container_name: dblab-rundeck-job-importer
+    depends_on:
+      - rundeck
+    environment:
+      RUNDECK_URL: http://rundeck:4440
+      RUNDECK_USER: admin
+      RUNDECK_PASSWORD: local_rundeck_password
+      RUNDECK_API_VERSION: "41"
+    volumes:
+      - ./rundeck:/rundeck:ro
+    entrypoint: ["/bin/sh", "/rundeck/import-jobs.sh"]
+    networks:
+      - dblab_net
+
+volumes:
+  rundeck_data:

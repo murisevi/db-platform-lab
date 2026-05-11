@@ -1,0 +1,36 @@
+filebeat.inputs:
+  - type: filestream
+    id: db-platform-lab-local-logs
+    enabled: true
+    paths:
+      - /var/log/db-platform-lab/*.log
+      - /var/log/db-platform-lab/**/*.log
+    parsers:
+      - multiline:
+          type: pattern
+          pattern: '^\d{4}-\d{2}-\d{2}|^\[[A-Z]+\]|^[A-Z]+ '
+          negate: true
+          match: after
+    fields:
+      environment: local
+      service: db-platform-lab
+      component: scripts
+      log_source: project_logs
+    fields_under_root: true
+
+processors:
+  - add_host_metadata: ~
+  - add_fields:
+      target: event
+      fields:
+        dataset: db_platform_lab.local_logs
+
+output.elasticsearch:
+  hosts:
+    - http://elasticsearch:9200
+
+setup.kibana:
+  host: http://kibana:5601
+
+logging.level: info
+logging.to_files: false

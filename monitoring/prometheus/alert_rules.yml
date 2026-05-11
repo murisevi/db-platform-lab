@@ -1,0 +1,38 @@
+groups:
+  - name: dblab-database-availability
+    rules:
+      - alert: DatabaseInstanceDown
+        expr: pg_up == 0 or mysql_up == 0 or up{job="influxdb"} == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Database exporter reports an unavailable database instance"
+          description: "One of the local lab database exporters cannot query its target database."
+
+      - alert: PostgreSQLExporterDown
+        expr: up{job="postgres-exporter"} == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "PostgreSQL exporter is unreachable"
+          description: "Prometheus cannot scrape the PostgreSQL exporter."
+
+      - alert: MySQLExporterDown
+        expr: up{job="mysql-exporter"} == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "MySQL exporter is unreachable"
+          description: "Prometheus cannot scrape the MySQL exporter."
+
+      - alert: InfluxDBMetricsDown
+        expr: up{job="influxdb"} == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "InfluxDB metrics endpoint is unreachable"
+          description: "Prometheus cannot scrape InfluxDB /metrics."

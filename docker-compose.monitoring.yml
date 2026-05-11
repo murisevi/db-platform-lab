@@ -1,0 +1,67 @@
+services:
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: dblab-prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--web.enable-lifecycle"
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - prometheus_data:/prometheus
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/prometheus/alert_rules.yml:/etc/prometheus/alert_rules.yml:ro
+    depends_on:
+      - postgres-exporter
+      - mysql-exporter
+    networks:
+      - dblab_net
+
+  grafana:
+    image: grafana/grafana:11.2.2
+    container_name: dblab-grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-local_grafana_password}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+    networks:
+      - dblab_net
+
+  postgres-exporter:
+    image: prometheuscommunity/postgres-exporter:v0.15.0
+    container_name: dblab-postgres-exporter
+    environment:
+      DATA_SOURCE_NAME: "postgresql://${POSTGRES_USER:-app_user}:${POSTGRES_PASSWORD:-local_app_password}@postgres-primary:5432/${POSTGRES_DB:-research_runs}?sslmode=disable"
+    ports:
+      - "127.0.0.1:${POSTGRES_EXPORTER_PORT:-9187}:9187"
+    depends_on:
+      postgres-primary:
+        condition: service_healthy
+    networks:
+      - dblab_net
+
+  mysql-exporter:
+    image: prom/mysqld-exporter:v0.14.0
+    container_name: dblab-mysql-exporter
+    environment:
+      DATA_SOURCE_NAME: "root:${MYSQL_ROOT_PASSWORD:-local_mysql_root_password}@(mysql-primary:3306)/"
+    ports:
+      - "127.0.0.1:${MYSQL_EXPORTER_PORT:-9104}:9104"
+    depends_on:
+      mysql-primary:
+        condition: service_healthy
+    networks:
+      - dblab_net
+
+volumes:
+  prometheus_data:
+  grafana_data:

@@ -1,0 +1,53 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Generated lab artifacts
+backups/*
+!backups/.gitkeep
+logs/*
+!logs/.gitkeep
+*.log
+
+# Database and container state
+data/
+volumes/
+*.pid
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+dist/
+build/
+*.egg-info/
+
+# Node / Angular
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.angular/
+coverage/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local AI assistant / Codex development context
+AGENTS.md
+.agents/
+.codex/
+.codex-*/
+codex*.log
+codex*.md
+*codex-transcript*
+*codex-session*

@@ -1,0 +1,14 @@
+# db-platform-lab illustrative PostgreSQL configuration.
+# Docker Compose is the active local runtime; this template is a Puppet example.
+
+listen_addresses = 'localhost'
+port = 5432
+max_connections = 50
+shared_buffers = 128MB
+effective_cache_size = 512MB
+maintenance_work_mem = 64MB
+checkpoint_completion_target = 0.9
+wal_level = replica
+log_min_duration_statement = 1000
+log_line_prefix = '%m [%p] %u@%d '
+logging_collector = on

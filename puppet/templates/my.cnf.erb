@@ -1,0 +1,13 @@
+# db-platform-lab illustrative MySQL configuration.
+# Docker Compose is the active local runtime; this template is a Puppet example.
+
+[mysqld]
+bind-address = 127.0.0.1
+port = 3306
+max_connections = 50
+innodb_buffer_pool_size = 256M
+slow_query_log = ON
+long_query_time = 1
+log_error_verbosity = 2
+character-set-server = utf8mb4
+collation-server = utf8mb4_0900_ai_ci

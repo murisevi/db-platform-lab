@@ -1,0 +1,13 @@
+{
+  "name": "db-platform-lab",
+  "config": {
+    "project.description": "Local database platform operations lab jobs",
+    "project.resources.file": "/home/rundeck/lab-rundeck/resources.yaml",
+    "project.resources.url": "file:/home/rundeck/lab-rundeck/resources.yaml",
+    "resources.source.1.type": "file",
+    "resources.source.1.config.file": "/home/rundeck/lab-rundeck/resources.yaml",
+    "resources.source.1.config.format": "resourceyaml",
+    "service.FileCopier.default.provider": "local",
+    "service.NodeExecutor.default.provider": "local"
+  }
+}

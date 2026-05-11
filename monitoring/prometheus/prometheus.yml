@@ -1,0 +1,37 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - /etc/prometheus/alert_rules.yml
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets:
+          - prometheus:9090
+
+  - job_name: postgres-exporter
+    static_configs:
+      - targets:
+          - postgres-exporter:9187
+        labels:
+          engine: postgresql
+          instance_id: postgres-primary
+
+  - job_name: mysql-exporter
+    static_configs:
+      - targets:
+          - mysql-exporter:9104
+        labels:
+          engine: mysql
+          instance_id: mysql-primary
+
+  - job_name: influxdb
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - influxdb:8086
+        labels:
+          engine: influxdb
+          instance_id: influxdb

@@ -1,0 +1,15 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  color: #27313a;
+  background: #f3f6f8;
+  font-family: Arial, Helvetica, sans-serif;
+}
